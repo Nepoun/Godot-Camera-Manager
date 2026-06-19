@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://d0ofji1efj7eb"]
+
+[ext_resource type="Script" uid="uid://bndu8qvsxk0so" path="res://addons/Camera_Manager/demo_scene/demo_camera.gd" id="1_uih0q"]
+[ext_resource type="Texture2D" uid="uid://b4qg3q7c2inis" path="res://addons/Camera_Manager/demo_scene/sample_tex.png" id="2_625bo"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ueiop"]
+albedo_texture = ExtResource("2_625bo")
+uv1_scale = Vector3(16, 16, 16)
+texture_filter = 0
+proximity_fade_distance = 0.01
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_h303v"]
+material = SubResource("StandardMaterial3D_ueiop")
+size = Vector2(4, 4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_h303v"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[node name="DemoScene" type="Node3D" unique_id=577195057]
+
+[node name="Cameras" type="Node3D" parent="." unique_id=1700122090]
+script = ExtResource("1_uih0q")
+
+[node name="CamA" type="Camera3D" parent="Cameras" unique_id=1002869807]
+transform = Transform3D(-0.49242428, 0.29833072, -0.817629, 0, 0.93941975, 0.3427689, 0.8703553, 0.16878773, -0.46259308, -1.6128693, 0.86658996, -0.9066198)
+
+[node name="CamB" type="Camera3D" parent="Cameras" unique_id=572944807]
+transform = Transform3D(0.7431432, 0.35007522, -0.5702504, 0, 0.8522236, 0.5231778, 0.6691324, -0.38879603, 0.63332415, -1.1930774, 1.1541438, 1.2576091)
+
+[node name="CamC" type="Camera3D" parent="Cameras" unique_id=806449001]
+transform = Transform3D(0.70710844, -0.34330425, 0.6181746, 0, 0.87423295, 0.48550665, -0.70710516, -0.34330586, 0.6181775, 1.4644023, 1.1541436, 1.4496247)
+
+[node name="CamD" type="Camera3D" parent="Cameras" unique_id=1141185507]
+transform = Transform3D(-0.7223634, -0.31711584, 0.614515, 0, 0.888652, 0.45858216, -0.69151366, 0.33126298, -0.6419297, 1.3593099, 1.1443318, -1.3966572)
+
+[node name="TransitionCam" type="Camera3D" parent="Cameras" unique_id=791911058]
+transform = Transform3D(-0.76604307, 0.088952295, 0.6366047, 0, 0.99037856, -0.13838485, -0.64278924, -0.10600875, -0.7586726, 1.4766299, 2.4708123, -0.14672017)
+
+[node name="Map" type="Node3D" parent="." unique_id=2076217343]
+
+[node name="Floor" type="MeshInstance3D" parent="Map" unique_id=1374370109]
+mesh = SubResource("PlaneMesh_h303v")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Map" unique_id=173478795]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2545759, 0)
+mesh = SubResource("BoxMesh_h303v")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Map" unique_id=47960404]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 2.408824, 0)
+spot_angle = 26.050148
